@@ -144,6 +144,12 @@
    "fix/ha-2025-compatibility": "45c36fdc1926c77aa80e4374e2567cf7e786af4c",
    "main": "aba8b9786dbb682e441756b4a335995242ed62fc"
   },
+  "parnic/intellicenter": {
+   "circuit_groups": "48a9d396058d2b862ac2eef9e9505bcd27771208",
+   "keepalive-heartbeat": "9ceb134607f793b377044d5bbfbc6ee08ad16484",
+   "main": "dda29836413a327637c394180e104aeca4ef0766",
+   "numbers": "82987a554cf08986b8fdc44483b4ec00bb822595"
+  },
   "patedit/intellicenter": {
    "fix/system-mode-manual": "69b03b9b418746f6cd61e98d2338052a78a1a244",
    "main": "d0c54ac4666fc5838434b54e1e11429911316277"
@@ -200,7 +206,7 @@
    "main": "d1a83c4856f67be164e19fbe334fe2f3f8edb71f"
   }
  },
- "last_run": "2026-11-23T13:22:47Z",
+ "last_run": "2026-11-30T13:22:49Z",
  "network": {
   "NTillmann/intellicenter": "jlvaillant/intellicenter",
   "TacoLover619/home-assistant-intellicenter": "dwradcliffe/intellicenter",
@@ -234,6 +240,7 @@
   "mkellogg/intellicenter": "dwradcliffe/intellicenter",
   "ochlocracy/intellicenter": "jlvaillant/intellicenter",
   "paragbatavia/intellicenter": "jlvaillant/intellicenter",
+  "parnic/intellicenter": "dwradcliffe/intellicenter",
   "patedit/intellicenter": "joyfulhouse/intellicenter",
   "philipflesher/intellicenter": "jlvaillant/intellicenter",
   "rog713/intellicenter": "jlvaillant/intellicenter",
