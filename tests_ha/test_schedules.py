@@ -402,3 +402,32 @@ async def test_refused_day_keeps_an_unreported_change(
     del panel.refuse_changes["SCH01"]
     await call(hass, "switch", "turn_off", "switch.pool_schedule_monday")
     assert panel.changes("SCH01")[-1] == {"DAY": "TWRFU"}
+
+
+async def test_enable_not_applied_raises(hass: HomeAssistant, integration, panel) -> None:
+    """A STATUS the panel accepts but doesn't apply raises instead of failing silently.
+
+    Some IntelliCenters accept a schedule's STATUS and keep the old one
+    (joyfulhouse/intellicenter#218).
+    """
+    panel.ignore_changes.add(("SCH01", "STATUS"))
+    with pytest.raises(HomeAssistantError) as raised:
+        await call(hass, "switch", "turn_off", SCHEDULE)
+    assert raised.value.translation_key == "schedule_status_not_applied"
+    assert panel.changes("SCH01")[-1] == {"STATUS": "OFF"}
+    # STATUS was read back from the panel before giving up
+    assert any(
+        request.get("command") == "GetParamList"
+        and request["objectList"] == [{"objnam": "SCH01", "keys": ["STATUS"]}]
+        for request in panel.requests
+    )
+    assert hass.states.get(SCHEDULE).state == "on"
+
+
+async def test_enable_reported_late_is_read_back(
+    hass: HomeAssistant, integration, panel
+) -> None:
+    """A STATUS the panel applies without reporting it is read back, not an error."""
+    panel.hold_notify = True
+    await call(hass, "switch", "turn_off", SCHEDULE)
+    assert hass.states.get(SCHEDULE).state == "off"

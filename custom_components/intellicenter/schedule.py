@@ -21,6 +21,7 @@ Pentair app).
 from __future__ import annotations
 
 import asyncio
+import logging
 from datetime import time
 from typing import Any
 
@@ -33,7 +34,7 @@ from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import EntityCategory
 from homeassistant.exceptions import HomeAssistantError
 
-from .const import DOMAIN
+from .const import COMMAND_TIMEOUT, DOMAIN
 from .entity import PoolEntity, object_device_name
 from .pyintellicenter import (
     ACT_ATTR,
@@ -55,6 +56,13 @@ from .pyintellicenter import (
     PoolModel,
     PoolObject,
 )
+
+_LOGGER = logging.getLogger(__name__)
+
+# how long to wait for the panel to report a schedule's new STATUS before
+# reading it back, and how often to look meanwhile (seconds)
+STATUS_REPORT_WAIT = 3
+STATUS_REPORT_POLL = 0.1
 
 # the days of DAY, in the IntelliCenter's order
 DAYS = [
@@ -222,11 +230,62 @@ class ScheduleSwitch(ScheduleEntity, SwitchEntity):
 
     async def async_turn_on(self, **kwargs: Any) -> None:
         """Enable the schedule."""
-        await self.async_request_changes({STATUS_ATTR: "ON"})
+        await self._async_set_status("ON")
 
     async def async_turn_off(self, **kwargs: Any) -> None:
         """Disable the schedule."""
-        await self.async_request_changes({STATUS_ATTR: "OFF"})
+        await self._async_set_status("OFF")
+
+    async def _async_set_status(self, wanted: str) -> None:
+        """Enable or disable the schedule, raising if the panel doesn't.
+
+        Some IntelliCenters accept a schedule's STATUS change but don't apply
+        it (joyfulhouse/intellicenter#218), so the write alone can't be
+        trusted: the new STATUS must be reported, or read back, before the
+        switch counts as changed.
+        """
+        await self.async_request_changes({STATUS_ATTR: wanted})
+        if await self._async_status_applied(wanted):
+            return
+        _LOGGER.warning(
+            f"the IntelliCenter accepted STATUS {wanted} for"
+            f" {self._poolObject.objnam} but didn't apply it"
+        )
+        raise HomeAssistantError(
+            translation_domain=DOMAIN,
+            translation_key="schedule_status_not_applied",
+            translation_placeholders={
+                "name": object_device_name(self._poolObject, self._controller.model),
+                "state": "enabled" if wanted == "ON" else "disabled",
+            },
+        )
+
+    async def _async_status_applied(self, wanted: str) -> bool:
+        """Return true once the panel reports the schedule's STATUS as wanted.
+
+        The panel reports a change it applies right after accepting it; if it
+        hasn't within STATUS_REPORT_WAIT seconds, STATUS is read back.
+        """
+        loop = asyncio.get_running_loop()
+        deadline = loop.time() + STATUS_REPORT_WAIT
+        while self._poolObject[STATUS_ATTR] != wanted:
+            if loop.time() >= deadline:
+                break
+            await asyncio.sleep(STATUS_REPORT_POLL)
+        else:
+            return True
+        try:
+            async with asyncio.timeout(COMMAND_TIMEOUT):
+                await self._controller.readAndApply(
+                    self._poolObject.objnam, [STATUS_ATTR]
+                )
+        except asyncio.CancelledError:
+            raise
+        except Exception as err:  # noqa: BLE001 - judged by what was reported
+            _LOGGER.debug(
+                f"cannot read {self._poolObject.objnam}'s {STATUS_ATTR} back: {err!r}"
+            )
+        return self._poolObject[STATUS_ATTR] == wanted
 
 
 class ScheduleRunning(ScheduleEntity, BinarySensorEntity):

@@ -259,6 +259,9 @@ class FakePanel:
         self.response_delay = 0  # seconds to wait before answering each request
         self.refuse_changes = {}  # objnam: error code to answer its changes with
         self.refuse_conditions = set()  # conditions GetParamList answers with an error
+        # (objnam, key) changes accepted but not applied (joyfulhouse#218:
+        # some panels accept a schedule's STATUS and keep the old one)
+        self.ignore_changes = set()
         # when True, the NotifyList following a change is held until released
         # (the real panel can report a change after answering the next request)
         self.hold_notify = False
@@ -446,7 +449,13 @@ class FakePanel:
                     ]
             notify = []
             for item in request["objectList"]:
-                params = dict(item["params"])
+                params = {
+                    key: value
+                    for key, value in item["params"].items()
+                    if (item["objnam"], key) not in self.ignore_changes
+                }
+                if not params:
+                    continue
                 obj = self.objects[item["objnam"]]
                 if obj.get("OBJTYP") == "SCHED" and params.get("HEATER") == "00001":
                     params["HEATER"] = "HOLD"

@@ -4,6 +4,26 @@ Changes in briansteven/intellicenter since dwradcliffe/intellicenter v2.0.0.
 Versions 2.x are drop-in replacements for dwradcliffe's (with the water heater
 state change in 2.2.0); 3.0.0 makes this an independent version.
 
+## 3.7.3
+
+### Heaters
+
+- **A heater's sensor is on in Manual Heat.** In Manual Heat a body can report
+  that it heats (`HTMODE` 1) without selecting a heater (`HEATER` 00000), so
+  the heater's binary sensor stayed off while it heated. When the body selects
+  no heater, the heater is now credited if it's the only heater assigned to
+  that body. A body that selects a heater works as before. Same fix as
+  dwradcliffe/intellicenter#58.
+
+### Schedules
+
+- **Enabling or disabling a schedule no longer fails silently.** Some
+  IntelliCenters accept a schedule's new `STATUS` but keep the old one
+  (joyfulhouse/intellicenter#218). The schedule switch now waits for the panel
+  to report the new status, reads it back if it doesn't, and shows an error
+  if the schedule didn't change, instead of the switch flipping back without
+  a word.
+
 ## 3.7.2
 
 ### Readings

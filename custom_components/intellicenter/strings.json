@@ -56,6 +56,9 @@
     },
     "schedule_without_days": {
       "message": "A schedule runs at least one day: turn {name} off instead."
+    },
+    "schedule_status_not_applied": {
+      "message": "The IntelliCenter accepted the change to {name} but didn't apply it: the schedule isn't {state}. Change it in the IntelliCenter or the Pentair app."
     }
   }
 }

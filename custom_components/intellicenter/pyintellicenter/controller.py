@@ -677,6 +677,20 @@ class ModelController(BaseController):
             if self._qualityRefreshes.get(objnam) is asyncio.current_task():
                 del self._qualityRefreshes[objnam]
 
+    async def readAndApply(self, objnam: str, keys: list) -> dict:
+        """Read attributes of an object from the system and apply them like a push.
+
+        Returns the updates (what changed in the model). Raises like sendCmd
+        if the system can't be asked.
+        """
+        if not self._protocol:
+            raise ConnectionError(f"not connected to {self._host}")
+        result = await self.sendCmd(
+            "GetParamList",
+            {"condition": "", "objectList": [{"objnam": objnam, "keys": keys}]},
+        )
+        return self._applyUpdates(result.get("objectList", []))
+
     async def start(self) -> None:
         """Connect, load the model, then keep the readings fresh."""
         await super().start()
