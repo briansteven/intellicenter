@@ -1,6 +1,7 @@
 """End-to-end tests: the integration running in Home Assistant against a fake panel."""
 
 import asyncio
+import copy
 
 import pytest
 
@@ -9,6 +10,7 @@ from homeassistant.core import HomeAssistant
 from homeassistant.helpers import entity_registry as er
 
 from conftest import wait_for
+from fake_panel import DEFAULT_OBJECTS
 
 
 async def test_entities_are_created(hass: HomeAssistant, integration) -> None:
@@ -122,6 +124,48 @@ async def test_shared_heater_reports_heating_either_body(
 
     panel.set_params(body, {"HTMODE": "0"})
     await wait_for(lambda: hass.states.get(entity_id).state == "off")
+
+
+async def test_heater_on_in_manual_heat(hass: HomeAssistant, integration, panel) -> None:
+    """In Manual Heat a body heats without selecting a heater (HEATER 00000).
+
+    The heater sensor is on when it's the only heater assigned to that body.
+    """
+    entity_id = "binary_sensor.gas_heater"
+    panel.set_params("B1101", {"STATUS": "ON", "HEATER": "00000", "HTMODE": "1"})
+    await wait_for(lambda: hass.states.get(entity_id).state == "on")
+
+    panel.set_params("B1101", {"HTMODE": "0"})
+    await wait_for(lambda: hass.states.get(entity_id).state == "off")
+
+
+def two_pool_heaters():
+    objects = copy.deepcopy(DEFAULT_OBJECTS)
+    objects["H0002"] = {
+        "OBJTYP": "HEATER",
+        "SUBTYP": "SOLAR",
+        "SNAME": "Solar",
+        "PARENT": "M0101",
+        "BODY": "B1101",
+        "LISTORD": "2",
+    }
+    return objects
+
+
+@pytest.mark.parametrize("panel_objects", [two_pool_heaters()])
+async def test_manual_heat_with_several_heaters(
+    hass: HomeAssistant, integration, panel
+) -> None:
+    """With several heaters assigned to the body, none is credited for Manual Heat,
+    and a heater the body selects still is."""
+    panel.set_params("B1101", {"STATUS": "ON", "HEATER": "00000", "HTMODE": "1"})
+    await wait_for(lambda: hass.states.get("water_heater.pool_heater").state == "off")
+    assert hass.states.get("binary_sensor.gas_heater").state == "off"
+    assert hass.states.get("binary_sensor.solar").state == "off"
+
+    panel.set_params("B1101", {"HEATER": "H0001"})
+    await wait_for(lambda: hass.states.get("binary_sensor.gas_heater").state == "on")
+    assert hass.states.get("binary_sensor.solar").state == "off"
 
 
 async def test_temperatures_follow_home_assistant_units(

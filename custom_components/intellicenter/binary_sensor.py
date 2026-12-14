@@ -12,6 +12,7 @@ from homeassistant.core import HomeAssistant
 
 from .entity import PoolEntity
 from .pyintellicenter import (
+    BODY_ATTR,
     BODY_TYPE,
     CHEM_TYPE,
     CIRCUIT_TYPE,
@@ -19,6 +20,7 @@ from .pyintellicenter import (
     HEATER_ATTR,
     HEATER_TYPE,
     HTMODE_ATTR,
+    NULL_OBJNAM,
     ORPHI_ATTR,
     ORPLO_ATTR,
     PHHI_ATTR,
@@ -225,25 +227,44 @@ class HeaterBinarySensor(PoolEntity, BinarySensorEntity):
         Every body that selects the heater counts, not only those it is
         assigned to (the heater's BODY): some IntelliCenters heat a body with a
         heater that isn't assigned to it.
+
+        A body heated in Manual Heat can report it heats (HTMODE) without
+        selecting a heater (HEATER 00000): the heater is then credited if it's
+        the only heater assigned to that body, as no other can be heating it.
         """
+        objnam = self._poolObject.objnam
         for body in self._controller.model.getByType(BODY_TYPE):
-            if (
-                body[STATUS_ATTR] == "ON"
-                and body[HEATER_ATTR] == self._poolObject.objnam
-                and body[HTMODE_ATTR] not in (None, "0")
-            ):
+            if body[STATUS_ATTR] != "ON" or body[HTMODE_ATTR] in (None, "0"):
+                continue
+            selected = body[HEATER_ATTR]
+            if selected == objnam:
+                return True
+            if selected in (None, "", NULL_OBJNAM) and self._only_heater_of(body):
                 return True
         return False
+
+    def _only_heater_of(self, body: PoolObject) -> bool:
+        """Return true if this heater is the only heater assigned to the body."""
+        assigned = [
+            heater.objnam
+            for heater in self._controller.model.getByType(HEATER_TYPE)
+            if body.objnam in (heater[BODY_ATTR] or "").split()
+        ]
+        return assigned == [self._poolObject.objnam]
 
     def isUpdated(self, updates: dict[str, dict[str, str]]) -> bool:
         """Return true if the entity is updated by the updates from Intellicenter."""
 
         for objnam, changes in updates.items():
             obj = self._controller.model[objnam]
+            if obj is None:
+                continue
             if (
-                obj is not None
-                and obj.objtype == BODY_TYPE
+                obj.objtype == BODY_TYPE
                 and {STATUS_ATTR, HEATER_ATTR, HTMODE_ATTR} & changes.keys()
             ):
+                return True
+            # which heaters are assigned to a body decides the Manual Heat case
+            if obj.objtype == HEATER_TYPE and BODY_ATTR in changes:
                 return True
         return False
