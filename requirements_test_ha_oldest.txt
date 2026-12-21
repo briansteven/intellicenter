@@ -1,2 +1,6 @@
 # Home Assistant level tests against the oldest release hacs.json allows.
 pytest-homeassistant-custom-component==0.13.205  # homeassistant==2025.1.4
+# habluetooth 10 renamed habluetooth.util.recover_adapter, which Home Assistant's
+# test fixtures still patch. Drop this pin once pytest-homeassistant-custom-component
+# moves past Home Assistant 2026.10.
+habluetooth<10
