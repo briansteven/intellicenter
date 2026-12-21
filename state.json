@@ -97,10 +97,14 @@
    "pr/29": "98d07a80ca667e2afb7673f3321ed80871d62bb9"
   },
   "josehumbertoco/intellicenter": {
-   "main": "8694fbc7b1c96f9e85d89a3651e13ea22715a513"
+   "fix/ha-2026.11-native-temps-async-services": "2d99495cd02bc5bded4b0f030d5024d20d9457d8",
+   "main": "611ecf29f5fc7f8351f9bff7e86575064ce13507"
   },
   "joyfulhouse/intellicenter": {
-   "main": "e1fcdb4a76d1b6142503367bcaec5a8f7b94d562"
+   "feature/evidence-capture": "1c2402d803c26483048b8f4a59df10e17e34ac69",
+   "fix/clearer-refusals": "4014b08b685e64ac764b5e4fe6be11680256ca5a",
+   "main": "e1fcdb4a76d1b6142503367bcaec5a8f7b94d562",
+   "release/3.14.0": "fe69c29ad02390fb023da529468306037942f625"
   },
   "jsrook/intellicenter": {
    "main": "c142397838c6d72b2f1cd22345c7e818c92ca406"
@@ -205,7 +209,7 @@
    "main": "d1a83c4856f67be164e19fbe334fe2f3f8edb71f"
   }
  },
- "last_run": "2026-12-14T13:26:53Z",
+ "last_run": "2026-12-21T13:20:18Z",
  "network": {
   "NTillmann/intellicenter": "jlvaillant/intellicenter",
   "TacoLover619/home-assistant-intellicenter": "dwradcliffe/intellicenter",
