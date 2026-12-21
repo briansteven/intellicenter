@@ -1,3 +1,7 @@
 # Home Assistant level tests (tests_ha/). Keep in step with the Home Assistant
 # version you test against: pytest-homeassistant-custom-component pins it.
 pytest-homeassistant-custom-component==0.13.367  # homeassistant==2026.9.4
+# habluetooth 10 renamed habluetooth.util.recover_adapter, which Home Assistant's
+# test fixtures still patch. Drop this pin once pytest-homeassistant-custom-component
+# moves past Home Assistant 2026.10.
+habluetooth<10
