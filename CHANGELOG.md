@@ -4,6 +4,18 @@ Changes in briansteven/intellicenter since dwradcliffe/intellicenter v2.0.0.
 Versions 2.x are drop-in replacements for dwradcliffe's (with the water heater
 state change in 2.2.0); 3.0.0 makes this an independent version.
 
+## 3.7.4
+
+### Heaters
+
+- **A water heater's target temperature is rounded to the nearest degree.** The
+  IntelliCenter takes whole degrees, and the fraction was cut off. With Home
+  Assistant in Celsius and the panel in Fahrenheit, a target could end up a
+  degree lower than asked, even when setting the value already shown. Same fix
+  as joyfulhouse/intellicenter 3.15.0.
+- **A target temperature outside the heater's limits is refused** with an error
+  (40 to 104 °F, or 5 to 40 °C), and nothing is sent to the IntelliCenter.
+
 ## 3.7.3
 
 ### Heaters
