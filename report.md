@@ -1,169 +1,78 @@
-# Fork watch, 2026-12-21
+# Fork watch, 2026-12-28
 
-Changes since the previous run (2026-12-14T13:26:53Z).
+Changes since the previous run (2026-12-21T13:20:18Z).
 
 ## Tests against the latest Home Assistant
 
-- Home Assistant 2026.10.4: **failure**
-
-```
-ror: <module 'habluetooth.util' from '/opt/hostedtoolcache/Python/3.14.11/x64/lib/python3.14/site-packages/habluetooth/util.py'> does not have the attribute 'recover_adapter'
-/opt/hostedtoolcache/Python/3.14.11/x64/lib/python3.14/unittest/mock.py:1480: AttributeError
-_ ERROR at setup of test_spa_not_heated_by_a_heater_not_assigned_to_it[panel_objects0-0.2] _
-        except (AttributeError, KeyError):
->           raise AttributeError(
-E           AttributeError: <module 'habluetooth.util' from '/opt/hostedtoolcache/Python/3.14.11/x64/lib/python3.14/site-packages/habluetooth/util.py'> does not have the attribute 'recover_adapter'
-/opt/hostedtoolcache/Python/3.14.11/x64/lib/python3.14/unittest/mock.py:1480: AttributeError
-_ ERROR at setup of test_spa_heated_by_a_heater_not_assigned_to_it[panel_objects0-0.2] _
-        except (AttributeError, KeyError):
->           raise AttributeError(
-E           AttributeError: <module 'habluetooth.util' from '/opt/hostedtoolcache/Python/3.14.11/x64/lib/python3.14/site-packages/habluetooth/util.py'> does not have the attribute 'recover_adapter'
-/opt/hostedtoolcache/Python/3.14.11/x64/lib/python3.14/unittest/mock.py:1480: AttributeError
-_ ERROR at setup of test_nothing_reported_while_the_spa_doesnt_need_heat[panel_objects0-0.2] _
-        except (AttributeError, KeyError):
->           raise AttributeError(
-E           AttributeError: <module 'habluetooth.util' from '/opt/hostedtoolcache/Python/3.14.11/x64/lib/python3.14/site-packages/habluetooth/util.py'> does not have the attribute 'recover_adapter'
-/opt/hostedtoolcache/Python/3.14.11/x64/lib/python3.14/unittest/mock.py:1480: AttributeError
-_ ERROR at setup of test_pool_only_heater_with_no_spa_heat_source[panel_objects0] _
-        except (AttributeError, KeyError):
->           raise AttributeError(
-E           AttributeError: <module 'habluetooth.util' from '/opt/hostedtoolcache/Python/3.14.11/x64/lib/python3.14/site-packages/habluetooth/util.py'> does not have the attribute 'recover_adapter'
-/opt/hostedtoolcache/Python/3.14.11/x64/lib/python3.14/unittest/mock.py:1480: AttributeError
-________ ERROR at setup of test_issues_of_earlier_versions_are_removed _________
-        except (AttributeError, KeyError):
->           raise AttributeError(
-E           AttributeError: <module 'habluetooth.util' from '/opt/hostedtoolcache/Python/3.14.11/x64/lib/python3.14/site-packages/habluetooth/util.py'> does not have the attribute 'recover_adapter'
-/opt/hostedtoolcache/Python/3.14.11/x64/lib/python3.14/unittest/mock.py:1480: AttributeError
-_ ERROR at setup of test_nothing_reported_while_disconnected[panel_objects0-0.5] _
-        except (AttributeError, KeyError):
->           raise AttributeError(
-E           AttributeError: <module 'habluetooth.util' from '/opt/hostedtoolcache/Python/3.14.11/x64/lib/python3.14/site-packages/habluetooth/util.py'> does not have the attribute 'recover_adapter'
-/opt/hostedtoolcache/Python/3.14.11/x64/lib/python3.14/unittest/mock.py:1480: AttributeError
-```
+- Home Assistant 2026.10.4: **success**
 
 ## Forks with new commits
 
-### [josehumbertoco/intellicenter](https://github.com/josehumbertoco/intellicenter) (fork of dwradcliffe/intellicenter)
+### [NTillmann/intellicenter](https://github.com/NTillmann/intellicenter) (fork of jlvaillant/intellicenter)
 
-- `fix/ha-2026.11-native-temps-async-services` (new branch), 5 commit(s) of its own:
-  - 2026-09-19 [`f409647`](https://github.com/josehumbertoco/intellicenter/commit/f409647) fixes & improvements (josehumbertoco)
-  - 2026-09-19 [`39190bf`](https://github.com/josehumbertoco/intellicenter/commit/39190bf) version bump 2.1.0 (josehumbertoco)
-  - 2026-09-23 [`8694fbc`](https://github.com/josehumbertoco/intellicenter/commit/8694fbc) 2.1.1: replace deprecated CONCENTRATION_PARTS_PER_MILLION; point metadata at fork (josehumbertoco)
-  - 2026-12-16 [`2a7c99f`](https://github.com/josehumbertoco/intellicenter/commit/2a7c99f) 2.2.0: native water heater temperatures, async service calls, minor fixes (claude)
-  - 2026-12-16 [`2d99495`](https://github.com/josehumbertoco/intellicenter/commit/2d99495) tests: close the fake server's side of a client connection (josehumbertoco)
-- `main` (updated), 4 commit(s) of its own:
-  - 2026-12-16 [`2a7c99f`](https://github.com/josehumbertoco/intellicenter/commit/2a7c99f) 2.2.0: native water heater temperatures, async service calls, minor fixes (claude)
-  - 2026-12-16 [`2d99495`](https://github.com/josehumbertoco/intellicenter/commit/2d99495) tests: close the fake server's side of a client connection (josehumbertoco)
-  - 2026-12-16 [`7644dea`](https://github.com/josehumbertoco/intellicenter/commit/7644dea) Merge pull request #1 from josehumbertoco/fix/ha-2026.11-native-temps-async-services (josehumbertoco)
-  - 2026-12-16 [`611ecf2`](https://github.com/josehumbertoco/intellicenter/commit/611ecf2) README: rewrite for this fork; Marketplace install, requirements, credits (josehumbertoco)
+- `main` (updated), 3 commit(s) of its own:
+  - 2026-12-26 [`fa111f4`](https://github.com/NTillmann/intellicenter/commit/fa111f4) Cap unreachable reconnect backoff and retry reachable failures hourly (NTillmann)
+  - 2026-12-27 [`cc36c4f`](https://github.com/NTillmann/intellicenter/commit/cc36c4f) Keep retyped objects subscribed after reconnect; fix a flaky test (NTillmann)
+  - 2026-12-27 [`cb6e0b0`](https://github.com/NTillmann/intellicenter/commit/cb6e0b0) Retry reachable startup failures quickly for ten minutes, then hourly (NTillmann)
 
 ### [joyfulhouse/intellicenter](https://github.com/joyfulhouse/intellicenter) (fork of dwradcliffe/intellicenter)
 
-- `feature/evidence-capture` (new branch), 30 commit(s) of its own:
-  - 2026-06-01 [`ee4b5f2`](https://github.com/joyfulhouse/intellicenter/commit/ee4b5f2) chore: modernize integration types against HA 2026.5.x API (#55) (#60) (btli)
-  - 2026-06-01 [`9d23915`](https://github.com/joyfulhouse/intellicenter/commit/9d23915) docs: changelog for dependency-aware detection (#57) and type modernization (#55) (#61) (btli)
-  - 2026-06-01 [`78c77ef`](https://github.com/joyfulhouse/intellicenter/commit/78c77ef) fix: defer PMPCIRC number entity until parent pump is known (#62) (btli)
-  - 2026-06-01 [`fcdba40`](https://github.com/joyfulhouse/intellicenter/commit/fcdba40) feat: System Mode sensor (Auto/Service/Timeout) (#63) (btli)
-  - 2026-06-01 [`9be678e`](https://github.com/joyfulhouse/intellicenter/commit/9be678e) fix: version is 3.7.0, not 3.8.0 (#64) (btli)
-  - 2026-06-02 [`93b1b1e`](https://github.com/joyfulhouse/intellicenter/commit/93b1b1e) docs: finalize 3.7.0 changelog for stable release (#65) (btli)
-  - 2026-06-02 [`b807360`](https://github.com/joyfulhouse/intellicenter/commit/b807360) docs: credit @jbonta (HCOMBO) and @merritt925 (retry fix) in 3.7.0 (#66) (btli)
-  - 2026-06-02 [`05d75cb`](https://github.com/joyfulhouse/intellicenter/commit/05d75cb) chore: drop pyintellicenter mypy skip, pin >=0.1.19 (#35 follow-up) (#67) (btli)
-  - 2026-06-02 [`37cec77`](https://github.com/joyfulhouse/intellicenter/commit/37cec77) docs: bump pyintellicenter pin references to >=0.1.19 (#68) (btli)
-  - 2026-06-02 [`6094208`](https://github.com/joyfulhouse/intellicenter/commit/6094208) docs: add Buy Me a Coffee supporter link + FUNDING.yml (#69) (btli)
-  - 2026-06-02 [`bf8d46f`](https://github.com/joyfulhouse/intellicenter/commit/bf8d46f) docs: enable GitHub Sponsors + Ko-fi funding (replace Buy Me a Coffee) (#70) (btli)
-  - 2026-06-03 [`d8e7434`](https://github.com/joyfulhouse/intellicenter/commit/d8e7434) chore: standardize docs, license, funding, and CODEOWNERS (#71) (btli)
-  - 2026-06-10 [`5c6539f`](https://github.com/joyfulhouse/intellicenter/commit/5c6539f) fix: code-review hardening — availability, dead cover platform, flow crashes, unit-aware limits, command error handling  (btli)
-  - 2026-06-10 [`b99389b`](https://github.com/joyfulhouse/intellicenter/commit/b99389b) chore: bump version to 3.8.0b1 (pre-release) (#73) (btli)
-  - 2026-06-23 [`bb339f7`](https://github.com/joyfulhouse/intellicenter/commit/bb339f7) feat(sensor): per-body Last Temp sensor (LSTTMP) + 3.8.0b2 (#77) (btli)
-  - 2026-06-23 [`d65121c`](https://github.com/joyfulhouse/intellicenter/commit/d65121c) chore: release 3.8.0 (#78) (btli)
-  - 2026-07-04 [`3bd1c06`](https://github.com/joyfulhouse/intellicenter/commit/3bd1c06) fix(sensor): map hardware SERVICE='TIMOUT' to timeout system mode (#82) (btli)
-  - 2026-07-04 [`39f622c`](https://github.com/joyfulhouse/intellicenter/commit/39f622c) chore: release 3.8.1b1 (pre-release) (#83) (btli)
-  - 2026-07-05 [`3896ed9`](https://github.com/joyfulhouse/intellicenter/commit/3896ed9) chore: release 3.8.1 (#84) (btli)
-  - 2026-07-11 [`63d8771`](https://github.com/joyfulhouse/intellicenter/commit/63d8771) docs(readme): add circulation watchdog automation example (#85) (btli)
-  - 2026-07-11 [`0f68643`](https://github.com/joyfulhouse/intellicenter/commit/0f68643) docs(valves): correct ASSIGN mischaracterization; mark design superseded (#87) (btli)
-  - 2026-07-11 [`b9d1ad7`](https://github.com/joyfulhouse/intellicenter/commit/b9d1ad7) feat(binary_sensor): built-in 'Not in Auto' panel-mode problem sensor (#88) (btli)
-  - 2026-07-12 [`9df14c7`](https://github.com/joyfulhouse/intellicenter/commit/9df14c7) chore: Update docs to mention upgrading firmware before getting started (#89) (bhamiltoncx)
-  - 2026-07-12 [`d928cfb`](https://github.com/joyfulhouse/intellicenter/commit/d928cfb) feat: firmware advisory — Repairs warning for known-issue firmware (#101) (#102) (btli)
-  - 2026-07-12 [`e622f5a`](https://github.com/joyfulhouse/intellicenter/commit/e622f5a) fix: covers STATUS/POSIT semantics, heater cross-body detection, config-flow firmware warning (#103) (btli)
-  - 2026-07-12 [`fa3ded1`](https://github.com/joyfulhouse/intellicenter/commit/fa3ded1) docs(readme): What's New for v3.9.0; covers row reflects POSIT semantics (#104) (btli)
-  - 2026-07-13 [`5e98363`](https://github.com/joyfulhouse/intellicenter/commit/5e98363) feat: roadmap #91–#100 — schedules, egg timers, all circuits, light enhancements, chemistry, solar heat, diagnostics, pu (btli)
-  - 2026-07-13 [`5beaf36`](https://github.com/joyfulhouse/intellicenter/commit/5beaf36) chore: release 3.10.0b1 (pre-release) (#106) (btli)
-  - 2026-07-13 [`a17670d`](https://github.com/joyfulhouse/intellicenter/commit/a17670d) fix: covers no longer go unavailable when STATUS reads OFF (#107) (#108) (btli)
-  - 2026-07-13 [`4f943e9`](https://github.com/joyfulhouse/intellicenter/commit/4f943e9) chore: release 3.10.0b2 (pre-release) (#109) (btli)
-- `fix/clearer-refusals` (new branch), 30 commit(s) of its own:
-  - 2026-06-01 [`ee4b5f2`](https://github.com/joyfulhouse/intellicenter/commit/ee4b5f2) chore: modernize integration types against HA 2026.5.x API (#55) (#60) (btli)
-  - 2026-06-01 [`9d23915`](https://github.com/joyfulhouse/intellicenter/commit/9d23915) docs: changelog for dependency-aware detection (#57) and type modernization (#55) (#61) (btli)
-  - 2026-06-01 [`78c77ef`](https://github.com/joyfulhouse/intellicenter/commit/78c77ef) fix: defer PMPCIRC number entity until parent pump is known (#62) (btli)
-  - 2026-06-01 [`fcdba40`](https://github.com/joyfulhouse/intellicenter/commit/fcdba40) feat: System Mode sensor (Auto/Service/Timeout) (#63) (btli)
-  - 2026-06-01 [`9be678e`](https://github.com/joyfulhouse/intellicenter/commit/9be678e) fix: version is 3.7.0, not 3.8.0 (#64) (btli)
-  - 2026-06-02 [`93b1b1e`](https://github.com/joyfulhouse/intellicenter/commit/93b1b1e) docs: finalize 3.7.0 changelog for stable release (#65) (btli)
-  - 2026-06-02 [`b807360`](https://github.com/joyfulhouse/intellicenter/commit/b807360) docs: credit @jbonta (HCOMBO) and @merritt925 (retry fix) in 3.7.0 (#66) (btli)
-  - 2026-06-02 [`05d75cb`](https://github.com/joyfulhouse/intellicenter/commit/05d75cb) chore: drop pyintellicenter mypy skip, pin >=0.1.19 (#35 follow-up) (#67) (btli)
-  - 2026-06-02 [`37cec77`](https://github.com/joyfulhouse/intellicenter/commit/37cec77) docs: bump pyintellicenter pin references to >=0.1.19 (#68) (btli)
-  - 2026-06-02 [`6094208`](https://github.com/joyfulhouse/intellicenter/commit/6094208) docs: add Buy Me a Coffee supporter link + FUNDING.yml (#69) (btli)
-  - 2026-06-02 [`bf8d46f`](https://github.com/joyfulhouse/intellicenter/commit/bf8d46f) docs: enable GitHub Sponsors + Ko-fi funding (replace Buy Me a Coffee) (#70) (btli)
-  - 2026-06-03 [`d8e7434`](https://github.com/joyfulhouse/intellicenter/commit/d8e7434) chore: standardize docs, license, funding, and CODEOWNERS (#71) (btli)
-  - 2026-06-10 [`5c6539f`](https://github.com/joyfulhouse/intellicenter/commit/5c6539f) fix: code-review hardening — availability, dead cover platform, flow crashes, unit-aware limits, command error handling  (btli)
-  - 2026-06-10 [`b99389b`](https://github.com/joyfulhouse/intellicenter/commit/b99389b) chore: bump version to 3.8.0b1 (pre-release) (#73) (btli)
-  - 2026-06-23 [`bb339f7`](https://github.com/joyfulhouse/intellicenter/commit/bb339f7) feat(sensor): per-body Last Temp sensor (LSTTMP) + 3.8.0b2 (#77) (btli)
-  - 2026-06-23 [`d65121c`](https://github.com/joyfulhouse/intellicenter/commit/d65121c) chore: release 3.8.0 (#78) (btli)
-  - 2026-07-04 [`3bd1c06`](https://github.com/joyfulhouse/intellicenter/commit/3bd1c06) fix(sensor): map hardware SERVICE='TIMOUT' to timeout system mode (#82) (btli)
-  - 2026-07-04 [`39f622c`](https://github.com/joyfulhouse/intellicenter/commit/39f622c) chore: release 3.8.1b1 (pre-release) (#83) (btli)
-  - 2026-07-05 [`3896ed9`](https://github.com/joyfulhouse/intellicenter/commit/3896ed9) chore: release 3.8.1 (#84) (btli)
-  - 2026-07-11 [`63d8771`](https://github.com/joyfulhouse/intellicenter/commit/63d8771) docs(readme): add circulation watchdog automation example (#85) (btli)
-  - 2026-07-11 [`0f68643`](https://github.com/joyfulhouse/intellicenter/commit/0f68643) docs(valves): correct ASSIGN mischaracterization; mark design superseded (#87) (btli)
-  - 2026-07-11 [`b9d1ad7`](https://github.com/joyfulhouse/intellicenter/commit/b9d1ad7) feat(binary_sensor): built-in 'Not in Auto' panel-mode problem sensor (#88) (btli)
-  - 2026-07-12 [`9df14c7`](https://github.com/joyfulhouse/intellicenter/commit/9df14c7) chore: Update docs to mention upgrading firmware before getting started (#89) (bhamiltoncx)
-  - 2026-07-12 [`d928cfb`](https://github.com/joyfulhouse/intellicenter/commit/d928cfb) feat: firmware advisory — Repairs warning for known-issue firmware (#101) (#102) (btli)
-  - 2026-07-12 [`e622f5a`](https://github.com/joyfulhouse/intellicenter/commit/e622f5a) fix: covers STATUS/POSIT semantics, heater cross-body detection, config-flow firmware warning (#103) (btli)
-  - 2026-07-12 [`fa3ded1`](https://github.com/joyfulhouse/intellicenter/commit/fa3ded1) docs(readme): What's New for v3.9.0; covers row reflects POSIT semantics (#104) (btli)
-  - 2026-07-13 [`5e98363`](https://github.com/joyfulhouse/intellicenter/commit/5e98363) feat: roadmap #91–#100 — schedules, egg timers, all circuits, light enhancements, chemistry, solar heat, diagnostics, pu (btli)
-  - 2026-07-13 [`5beaf36`](https://github.com/joyfulhouse/intellicenter/commit/5beaf36) chore: release 3.10.0b1 (pre-release) (#106) (btli)
-  - 2026-07-13 [`a17670d`](https://github.com/joyfulhouse/intellicenter/commit/a17670d) fix: covers no longer go unavailable when STATUS reads OFF (#107) (#108) (btli)
-  - 2026-07-13 [`4f943e9`](https://github.com/joyfulhouse/intellicenter/commit/4f943e9) chore: release 3.10.0b2 (pre-release) (#109) (btli)
-- `release/3.14.0` (new branch), 30 commit(s) of its own:
-  - 2026-06-01 [`ee4b5f2`](https://github.com/joyfulhouse/intellicenter/commit/ee4b5f2) chore: modernize integration types against HA 2026.5.x API (#55) (#60) (btli)
-  - 2026-06-01 [`9d23915`](https://github.com/joyfulhouse/intellicenter/commit/9d23915) docs: changelog for dependency-aware detection (#57) and type modernization (#55) (#61) (btli)
-  - 2026-06-01 [`78c77ef`](https://github.com/joyfulhouse/intellicenter/commit/78c77ef) fix: defer PMPCIRC number entity until parent pump is known (#62) (btli)
-  - 2026-06-01 [`fcdba40`](https://github.com/joyfulhouse/intellicenter/commit/fcdba40) feat: System Mode sensor (Auto/Service/Timeout) (#63) (btli)
-  - 2026-06-01 [`9be678e`](https://github.com/joyfulhouse/intellicenter/commit/9be678e) fix: version is 3.7.0, not 3.8.0 (#64) (btli)
-  - 2026-06-02 [`93b1b1e`](https://github.com/joyfulhouse/intellicenter/commit/93b1b1e) docs: finalize 3.7.0 changelog for stable release (#65) (btli)
-  - 2026-06-02 [`b807360`](https://github.com/joyfulhouse/intellicenter/commit/b807360) docs: credit @jbonta (HCOMBO) and @merritt925 (retry fix) in 3.7.0 (#66) (btli)
-  - 2026-06-02 [`05d75cb`](https://github.com/joyfulhouse/intellicenter/commit/05d75cb) chore: drop pyintellicenter mypy skip, pin >=0.1.19 (#35 follow-up) (#67) (btli)
-  - 2026-06-02 [`37cec77`](https://github.com/joyfulhouse/intellicenter/commit/37cec77) docs: bump pyintellicenter pin references to >=0.1.19 (#68) (btli)
-  - 2026-06-02 [`6094208`](https://github.com/joyfulhouse/intellicenter/commit/6094208) docs: add Buy Me a Coffee supporter link + FUNDING.yml (#69) (btli)
-  - 2026-06-02 [`bf8d46f`](https://github.com/joyfulhouse/intellicenter/commit/bf8d46f) docs: enable GitHub Sponsors + Ko-fi funding (replace Buy Me a Coffee) (#70) (btli)
-  - 2026-06-03 [`d8e7434`](https://github.com/joyfulhouse/intellicenter/commit/d8e7434) chore: standardize docs, license, funding, and CODEOWNERS (#71) (btli)
-  - 2026-06-10 [`5c6539f`](https://github.com/joyfulhouse/intellicenter/commit/5c6539f) fix: code-review hardening — availability, dead cover platform, flow crashes, unit-aware limits, command error handling  (btli)
-  - 2026-06-10 [`b99389b`](https://github.com/joyfulhouse/intellicenter/commit/b99389b) chore: bump version to 3.8.0b1 (pre-release) (#73) (btli)
-  - 2026-06-23 [`bb339f7`](https://github.com/joyfulhouse/intellicenter/commit/bb339f7) feat(sensor): per-body Last Temp sensor (LSTTMP) + 3.8.0b2 (#77) (btli)
-  - 2026-06-23 [`d65121c`](https://github.com/joyfulhouse/intellicenter/commit/d65121c) chore: release 3.8.0 (#78) (btli)
-  - 2026-07-04 [`3bd1c06`](https://github.com/joyfulhouse/intellicenter/commit/3bd1c06) fix(sensor): map hardware SERVICE='TIMOUT' to timeout system mode (#82) (btli)
-  - 2026-07-04 [`39f622c`](https://github.com/joyfulhouse/intellicenter/commit/39f622c) chore: release 3.8.1b1 (pre-release) (#83) (btli)
-  - 2026-07-05 [`3896ed9`](https://github.com/joyfulhouse/intellicenter/commit/3896ed9) chore: release 3.8.1 (#84) (btli)
-  - 2026-07-11 [`63d8771`](https://github.com/joyfulhouse/intellicenter/commit/63d8771) docs(readme): add circulation watchdog automation example (#85) (btli)
-  - 2026-07-11 [`0f68643`](https://github.com/joyfulhouse/intellicenter/commit/0f68643) docs(valves): correct ASSIGN mischaracterization; mark design superseded (#87) (btli)
-  - 2026-07-11 [`b9d1ad7`](https://github.com/joyfulhouse/intellicenter/commit/b9d1ad7) feat(binary_sensor): built-in 'Not in Auto' panel-mode problem sensor (#88) (btli)
-  - 2026-07-12 [`9df14c7`](https://github.com/joyfulhouse/intellicenter/commit/9df14c7) chore: Update docs to mention upgrading firmware before getting started (#89) (bhamiltoncx)
-  - 2026-07-12 [`d928cfb`](https://github.com/joyfulhouse/intellicenter/commit/d928cfb) feat: firmware advisory — Repairs warning for known-issue firmware (#101) (#102) (btli)
-  - 2026-07-12 [`e622f5a`](https://github.com/joyfulhouse/intellicenter/commit/e622f5a) fix: covers STATUS/POSIT semantics, heater cross-body detection, config-flow firmware warning (#103) (btli)
-  - 2026-07-12 [`fa3ded1`](https://github.com/joyfulhouse/intellicenter/commit/fa3ded1) docs(readme): What's New for v3.9.0; covers row reflects POSIT semantics (#104) (btli)
-  - 2026-07-13 [`5e98363`](https://github.com/joyfulhouse/intellicenter/commit/5e98363) feat: roadmap #91–#100 — schedules, egg timers, all circuits, light enhancements, chemistry, solar heat, diagnostics, pu (btli)
-  - 2026-07-13 [`5beaf36`](https://github.com/joyfulhouse/intellicenter/commit/5beaf36) chore: release 3.10.0b1 (pre-release) (#106) (btli)
-  - 2026-07-13 [`a17670d`](https://github.com/joyfulhouse/intellicenter/commit/a17670d) fix: covers no longer go unavailable when STATUS reads OFF (#107) (#108) (btli)
-  - 2026-07-13 [`4f943e9`](https://github.com/joyfulhouse/intellicenter/commit/4f943e9) chore: release 3.10.0b2 (pre-release) (#109) (btli)
+- `main` (updated), 30 commit(s) of its own:
+  - 2026-12-22 [`173f60c`](https://github.com/joyfulhouse/intellicenter/commit/173f60c) Merge main into fix/diagnostics-redaction (btli)
+  - 2026-12-22 [`3e74016`](https://github.com/joyfulhouse/intellicenter/commit/3e74016) Redact the owner's name and state unless the type is known equipment (btli)
+  - 2026-12-22 [`ac31e87`](https://github.com/joyfulhouse/intellicenter/commit/ac31e87) Redact NAME and STATE in panel data whatever the object type (btli)
+  - 2026-12-22 [`4a060d7`](https://github.com/joyfulhouse/intellicenter/commit/4a060d7) Mask NAME and STATE by default across the diagnostics file (btli)
+  - 2026-12-22 [`a4fc7d3`](https://github.com/joyfulhouse/intellicenter/commit/a4fc7d3) Merge pull request #237 from joyfulhouse/fix/diagnostics-redaction (btli)
+  - 2026-12-23 [`e004083`](https://github.com/joyfulhouse/intellicenter/commit/e004083) Redact the system identifier in diagnostics; record #218 schedule capture (Bryan Li)
+  - 2026-12-24 [`eb21445`](https://github.com/joyfulhouse/intellicenter/commit/eb21445) Round converted temperature setpoints to the nearest degree (Bryan Li)
+  - 2026-12-24 [`ba0f74b`](https://github.com/joyfulhouse/intellicenter/commit/ba0f74b) Release 3.14.0 with pyintellicenter 0.5.0 (Bryan Li)
+  - 2026-12-24 [`cf889d6`](https://github.com/joyfulhouse/intellicenter/commit/cf889d6) Correct the schedule capture and setpoint rounding notes (Bryan Li)
+  - 2026-12-24 [`fff3b58`](https://github.com/joyfulhouse/intellicenter/commit/fff3b58) Merge pull request #238 from joyfulhouse/release/3.14.0 (btli)
+  - 2026-12-24 [`cfa8ef6`](https://github.com/joyfulhouse/intellicenter/commit/cfa8ef6) Show the panel's object list in diagnostics (#218) (Bryan Li)
+  - 2026-12-24 [`c26908c`](https://github.com/joyfulhouse/intellicenter/commit/c26908c) Record that HTSRC names an idle heater on firmware 3.014 (#183) (Bryan Li)
+  - 2026-12-24 [`260dc43`](https://github.com/joyfulhouse/intellicenter/commit/260dc43) Refuse water heater setpoints outside the advertised range (Bryan Li)
+  - 2026-12-24 [`aa6d41e`](https://github.com/joyfulhouse/intellicenter/commit/aa6d41e) Reload once when the panel address is reconfigured (#214) (Bryan Li)
+  - 2026-12-24 [`9f28d50`](https://github.com/joyfulhouse/intellicenter/commit/9f28d50) Merge pull request #239 from joyfulhouse/fix/218-untyped-objects (btli)
+  - 2026-12-24 [`0aa20da`](https://github.com/joyfulhouse/intellicenter/commit/0aa20da) Merge main into docs/183-htsrc-idle (Bryan Li)
+  - 2026-12-24 [`51e1f2c`](https://github.com/joyfulhouse/intellicenter/commit/51e1f2c) Merge main into fix/214-single-reload (Bryan Li)
+  - 2026-12-24 [`245fe59`](https://github.com/joyfulhouse/intellicenter/commit/245fe59) Merge main into fix/water-heater-range (Bryan Li)
+  - 2026-12-24 [`3b291c3`](https://github.com/joyfulhouse/intellicenter/commit/3b291c3) Place the owner capture before the capture matrix and link it (#183) (Bryan Li)
+  - 2026-12-24 [`0baa054`](https://github.com/joyfulhouse/intellicenter/commit/0baa054) Describe the existing heater evidence accurately (#183) (Bryan Li)
+  - 2026-12-24 [`1ddacf1`](https://github.com/joyfulhouse/intellicenter/commit/1ddacf1) Merge pull request #240 from joyfulhouse/docs/183-htsrc-idle (btli)
+  - 2026-12-24 [`72b0ca8`](https://github.com/joyfulhouse/intellicenter/commit/72b0ca8) Merge main into fix/214-single-reload (Bryan Li)
+  - 2026-12-24 [`15db19a`](https://github.com/joyfulhouse/intellicenter/commit/15db19a) Cover rediscovery and setup retry in the single reload tests (#214) (Bryan Li)
+  - 2026-12-24 [`72a1264`](https://github.com/joyfulhouse/intellicenter/commit/72a1264) Merge pull request #241 from joyfulhouse/fix/214-single-reload (btli)
+  - 2026-12-24 [`4677797`](https://github.com/joyfulhouse/intellicenter/commit/4677797) Merge main into fix/water-heater-range and correct two changelog entries (Bryan Li)
+  - 2026-12-24 [`6c1410c`](https://github.com/joyfulhouse/intellicenter/commit/6c1410c) Merge pull request #242 from joyfulhouse/fix/water-heater-range (btli)
+  - 2026-12-24 [`d5afbbb`](https://github.com/joyfulhouse/intellicenter/commit/d5afbbb) Release 3.15.0 (Bryan Li)
+  - 2026-12-24 [`69e6367`](https://github.com/joyfulhouse/intellicenter/commit/69e6367) Require pyintellicenter 0.5.1 (Bryan Li)
+  - 2026-12-24 [`6c18103`](https://github.com/joyfulhouse/intellicenter/commit/6c18103) Describe the orjson change accurately (Bryan Li)
+  - 2026-12-24 [`e6c340b`](https://github.com/joyfulhouse/intellicenter/commit/e6c340b) Merge pull request #243 from joyfulhouse/release/3.15.0 (btli)
 
 ## Our pull requests upstream
 
-- [dwradcliffe/intellicenter#50](https://github.com/dwradcliffe/intellicenter/pull/50) Detect a silent IntelliCenter connection and reconnect by briansteven (open, updated 2026-12-14)
-  - comment by parnic (2026-12-14): I'm seeing the same failure on IC 1.064. It froze for about 3 days starting Nov 26 and again early this morning (Dec 14)
+No activity.
 
 ## Other pull requests (new or updated)
 
-- [dwradcliffe/intellicenter#57](https://github.com/dwradcliffe/intellicenter/pull/57) Detect dead connections with a keepalive probe by parnic (closed, updated 2026-12-14)
-- [joyfulhouse/intellicenter#226](https://github.com/joyfulhouse/intellicenter/pull/226) chore(release): prepare IntelliCenter 3.14.0 by btli (open, updated 2026-12-18)
-- [joyfulhouse/intellicenter#228](https://github.com/joyfulhouse/intellicenter/pull/228) Explain refused writes and unknown heater activity (#183, #185, #186) by btli (open, updated 2026-12-18)
-- [joyfulhouse/intellicenter#227](https://github.com/joyfulhouse/intellicenter/pull/227) Add opt-in evidence capture to diagnostics (#218, #214, #187, #186, #185, #183) by btli (open, updated 2026-12-18)
+- [joyfulhouse/intellicenter#243](https://github.com/joyfulhouse/intellicenter/pull/243) Release 3.15.0 by btli (merged, updated 2026-12-24)
+- [joyfulhouse/intellicenter#242](https://github.com/joyfulhouse/intellicenter/pull/242) Refuse water heater setpoints outside the displayed range by btli (merged, updated 2026-12-24)
+- [joyfulhouse/intellicenter#241](https://github.com/joyfulhouse/intellicenter/pull/241) Reload once when the panel address is reconfigured by btli (merged, updated 2026-12-24)
+- [joyfulhouse/intellicenter#240](https://github.com/joyfulhouse/intellicenter/pull/240) Record that HTSRC names an idle heater on firmware 3.014 (#183) by btli (merged, updated 2026-12-24)
+- [joyfulhouse/intellicenter#239](https://github.com/joyfulhouse/intellicenter/pull/239) Show the panel's object list in diagnostics (#218) by btli (merged, updated 2026-12-24)
+- [joyfulhouse/intellicenter#238](https://github.com/joyfulhouse/intellicenter/pull/238) Release 3.14.0 by btli (merged, updated 2026-12-24)
+- [joyfulhouse/intellicenter#237](https://github.com/joyfulhouse/intellicenter/pull/237) Redact owner contact and location fields in diagnostics by btli (merged, updated 2026-12-22)
+- [joyfulhouse/intellicenter#230](https://github.com/joyfulhouse/intellicenter/pull/230) chore(deps): bump pip from 25.3 to 26.2 by dependabot[bot] (merged, updated 2026-12-22)
+- [joyfulhouse/intellicenter#236](https://github.com/joyfulhouse/intellicenter/pull/236) chore(deps): bump pygments from 2.19.2 to 2.20.0 by dependabot[bot] (merged, updated 2026-12-22)
+- [joyfulhouse/intellicenter#235](https://github.com/joyfulhouse/intellicenter/pull/235) chore(deps): bump idna from 3.11 to 3.15 by dependabot[bot] (merged, updated 2026-12-22)
+- [joyfulhouse/intellicenter#234](https://github.com/joyfulhouse/intellicenter/pull/234) chore(deps): bump multidict from 6.7.0 to 6.9.1 by dependabot[bot] (merged, updated 2026-12-22)
+- [joyfulhouse/intellicenter#233](https://github.com/joyfulhouse/intellicenter/pull/233) chore(deps): bump anyio from 4.11.0 to 4.14.2 by dependabot[bot] (merged, updated 2026-12-22)
+- [joyfulhouse/intellicenter#232](https://github.com/joyfulhouse/intellicenter/pull/232) chore(deps): bump urllib3 from 2.5.0 to 2.8.0 by dependabot[bot] (merged, updated 2026-12-22)
+- [joyfulhouse/intellicenter#226](https://github.com/joyfulhouse/intellicenter/pull/226) chore(release): prepare IntelliCenter 3.14.0b1 by btli (merged, updated 2026-12-22)
+- [joyfulhouse/intellicenter#231](https://github.com/joyfulhouse/intellicenter/pull/231) chore(deps): bump certifi from 2025.11.12 to 2026.10.18 by dependabot[bot] (merged, updated 2026-12-22)
+- [joyfulhouse/intellicenter#229](https://github.com/joyfulhouse/intellicenter/pull/229) ci: add Dependabot config by btli (merged, updated 2026-12-22)
+- [joyfulhouse/intellicenter#228](https://github.com/joyfulhouse/intellicenter/pull/228) Explain refused writes and unknown heater activity (#183, #185, #186) by btli (merged, updated 2026-12-22)
+- [joyfulhouse/intellicenter#227](https://github.com/joyfulhouse/intellicenter/pull/227) Add opt-in evidence capture to diagnostics (#218, #214, #187, #186, #185, #183) by btli (merged, updated 2026-12-22)
 
 ## New issues
 
@@ -171,4 +80,6 @@ None.
 
 ## New releases
 
-None.
+- [joyfulhouse/intellicenter v3.15.0](https://github.com/joyfulhouse/intellicenter/releases/tag/v3.15.0) IntelliCenter 3.15.0
+- [joyfulhouse/intellicenter v3.14.0](https://github.com/joyfulhouse/intellicenter/releases/tag/v3.14.0) IntelliCenter 3.14.0
+- [joyfulhouse/intellicenter v3.14.0b1](https://github.com/joyfulhouse/intellicenter/releases/tag/v3.14.0b1) v3.14.0b1 - Evidence capture and clearer refusals (beta)
