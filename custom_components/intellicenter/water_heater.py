@@ -1,6 +1,7 @@
 """Pentair Intellicenter water heaters."""
 
 import logging
+import math
 from typing import Any, Optional
 
 from homeassistant.components.water_heater import (
@@ -10,9 +11,11 @@ from homeassistant.components.water_heater import (
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import ATTR_TEMPERATURE, STATE_OFF
 from homeassistant.core import HomeAssistant
+from homeassistant.exceptions import ServiceValidationError
 from homeassistant.helpers.restore_state import RestoreEntity
 
-from .entity import PoolEntity
+from .const import DOMAIN
+from .entity import PoolEntity, object_device_name
 from .pyintellicenter import (
     BODY_ATTR,
     BODY_TYPE,
@@ -174,9 +177,29 @@ class PoolWaterHeater(PoolEntity, WaterHeaterEntity, RestoreEntity):
         target_temperature = native_target_temperature
 
     async def async_set_temperature(self, **kwargs: Any) -> None:
-        """Set new target temperatures."""
-        target_temperature = kwargs.get(ATTR_TEMPERATURE)
-        await self.async_request_changes({LOTMP_ATTR: str(int(target_temperature))})
+        """Set new target temperatures.
+
+        The IntelliCenter takes whole degrees. Home Assistant converts the
+        temperature to the panel's unit, so 38.5 °C arrives as 101.3 °F and
+        the panel's own 101 °F, shown as 38.3 °C, comes back as 100.94 °F.
+        """
+        # to the nearest degree, half up (round() takes halves to the even one)
+        target_temperature = math.floor(kwargs[ATTR_TEMPERATURE] + 0.5)
+        if not self.min_temp <= target_temperature <= self.max_temp:
+            raise ServiceValidationError(
+                translation_domain=DOMAIN,
+                translation_key="temperature_out_of_range",
+                translation_placeholders={
+                    "name": object_device_name(
+                        self._poolObject, self._controller.model
+                    ),
+                    "temperature": str(target_temperature),
+                    "min": f"{self.min_temp:.0f}",
+                    "max": f"{self.max_temp:.0f}",
+                    "unit": self.native_temperature_unit,
+                },
+            )
+        await self.async_request_changes({LOTMP_ATTR: str(target_temperature)})
 
     def _heaterName(self, objnam: str) -> str:
         """Return the name of a heater, falling back to its id if it has none."""
