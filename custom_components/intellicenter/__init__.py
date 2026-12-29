@@ -23,7 +23,7 @@ from .const import (
     connection_signal,
     update_signal,
 )
-from .entity import get_device, system_device_info, system_id
+from .entity import create_device, get_device, system_device_info, system_id
 from .equipment import EquipmentWatcher
 from .issues import HeaterAssignmentMonitor
 from .pyintellicenter import (
@@ -283,8 +283,8 @@ async def _async_setup(
     _async_remove_retired_entities(hass, entry, controller.model)
 
     device_registry = dr.async_get(hass)
-    handler.system_device_id = device_registry.async_get_or_create(
-        config_entry_id=entry.entry_id, **system_device_info(entry, controller)
+    handler.system_device_id = create_device(
+        device_registry, entry, system_device_info(entry, controller)
     ).id
     known_devices = {
         device.id

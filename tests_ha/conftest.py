@@ -43,7 +43,9 @@ def no_deprecated_calls(caplog):
     yield
     reports = [
         record.getMessage()
-        for record in caplog.records
+        # (caplog.records only has those of the current phase, the teardown)
+        for when in ("setup", "call", "teardown")
+        for record in caplog.get_records(when)
         if "Detected that custom integration" in record.getMessage()
     ]
     assert not reports, reports

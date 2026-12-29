@@ -4,6 +4,14 @@ Changes in briansteven/intellicenter since dwradcliffe/intellicenter v2.0.0.
 Versions 2.x are drop-in replacements for dwradcliffe's (with the water heater
 state change in 2.2.0); 3.0.0 makes this an independent version.
 
+## Unreleased
+
+### Home Assistant
+
+- **No more deprecation warnings on Home Assistant 2026.12.** Device details are
+  no longer read or set as a dict, which stops working in Home Assistant
+  2027.12. Home Assistant 2025.1 and later stay supported.
+
 ## 3.7.4
 
 ### Heaters
