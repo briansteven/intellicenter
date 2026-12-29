@@ -95,21 +95,38 @@ def system_id(entry: ConfigEntry) -> str:
 def system_device_info(entry: ConfigEntry, controller: ModelController) -> DeviceInfo:
     """Return the device of the IntelliCenter itself."""
     info = controller.systemInfo
-    device_info = DeviceInfo(
+    # optional fields are collected first: DeviceInfo is a dict before Home
+    # Assistant 2026.11, and a dataclass since
+    optional: dict[str, Any] = {}
+    try:
+        # (brackets around an IPv6 address)
+        optional["configuration_url"] = str(
+            URL.build(scheme="http", host=entry.data[CONF_HOST])
+        )
+    except ValueError:
+        pass
+    return DeviceInfo(
         identifiers={(DOMAIN, system_id(entry))},
         manufacturer="Pentair",
         model="IntelliCenter",
         name=info.propName if info else entry.title,
         sw_version=info.swVersion if info else None,
+        **optional,
     )
-    try:
-        # (brackets around an IPv6 address)
-        device_info["configuration_url"] = str(
-            URL.build(scheme="http", host=entry.data[CONF_HOST])
+
+
+def create_device(
+    device_registry: dr.DeviceRegistry, entry: ConfigEntry, device_info: DeviceInfo
+) -> dr.DeviceEntry:
+    """Return the device described by device_info, created if it doesn't exist."""
+    if hasattr(device_registry, "async_get_or_create_from_info"):
+        # Home Assistant 2026.11 and later
+        return device_registry.async_get_or_create_from_info(
+            config_entry_id=entry.entry_id, device_info=device_info
         )
-    except ValueError:
-        pass
-    return device_info
+    return device_registry.async_get_or_create(
+        config_entry_id=entry.entry_id, **device_info
+    )
 
 
 def object_device_identifier(entry: ConfigEntry, objnam: str) -> tuple[str, str]:
@@ -160,18 +177,18 @@ def object_device_info(
     model_name = MODELS.get(obj.objtype, {}).get(obj.subtype) or DEFAULT_MODELS.get(
         obj.objtype
     )
-    info = DeviceInfo(
+    via: dict[str, Any] = {}
+    if not VIA_DEVICE_ID:
+        via["via_device"] = (DOMAIN, system_id(entry))
+    elif system_device_id:
+        via["via_device_id"] = system_device_id
+    return DeviceInfo(
         identifiers={object_device_identifier(entry, obj.objnam)},
         manufacturer="Pentair",
         model=model_name,
         name=object_device_name(obj, model),
+        **via,
     )
-    if VIA_DEVICE_ID:
-        if system_device_id:
-            info["via_device_id"] = system_device_id
-    else:
-        info["via_device"] = (DOMAIN, system_id(entry))
-    return info
 
 
 def get_device(
